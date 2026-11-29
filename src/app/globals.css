@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #18181b;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+}
+
+/*
+ * Dark theme. Rather than sprinkling `dark:` variants across every view, we
+ * remap the color tokens the app already uses. The zinc ramp is inverted
+ * (50 <-> 950, 100 <-> 900, ...) so that every light/dark *relationship* the
+ * design encodes is preserved, just shifted into a dark range: light page
+ * backgrounds become dark, dark text becomes light, and elevation ordering
+ * (raised white cards over the zinc-50 page) is kept intact.
+ *
+ * Every accent family the UI uses is inverted by the same rule: a shade is
+ * replaced by its mirror across the ramp (50 <-> 950, 100 <-> 900, 200 <-> 800,
+ * 300 <-> 700, 400 <-> 600), taking the value Tailwind ships for that mirror
+ * shade. So a pale-tint-plus-dark-ink chip such as `bg-sky-50 text-sky-900`
+ * becomes dark-tint-plus-pale-ink without the component knowing anything about
+ * the theme. Any accent shade a component starts using must be listed here, or
+ * it keeps its light-mode value and glows against the dark page.
+ */
+:root.dark {
+  color-scheme: dark;
+  /*
+   * A navy-tinted slate ramp (not pure neutral) with a lifted floor, so the
+   * theme reads as dark navy/grey rather than near-black. The lightness
+   * ordering still mirrors the light-mode zinc scale: white is the lightest
+   * (raised card) surface, the zinc-50 page sits just below it, and text
+   * shades climb toward near-white.
+   */
+  --background: #171b26;
+  --foreground: #f1f4f8;
+
+  --color-white: #1e2432;
+
+  --color-zinc-50: #171b26;
+  --color-zinc-100: #232a3a;
+  --color-zinc-200: #2c3444;
+  --color-zinc-300: #3a4457;
+  --color-zinc-400: #64748b;
+  --color-zinc-500: #8b97a8;
+  --color-zinc-600: #aab4c4;
+  --color-zinc-700: #c8d0dc;
+  --color-zinc-800: #e2e7ee;
+  --color-zinc-900: #f1f4f8;
+  --color-zinc-950: #f8fafc;
+
+  --color-red-50: #450a0a;
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+
+  --color-emerald-50: #022c22;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+
+  --color-amber-50: #451a03;
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-amber-950: #fffbeb;
+
+  --color-sky-50: #082f49;
+  --color-sky-100: #0c4a6e;
+  --color-sky-200: #075985;
+  --color-sky-300: #0369a1;
+  --color-sky-600: #38bdf8;
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #e0f2fe;
+  --color-sky-950: #f0f9ff;
+
+  --color-rose-50: #4c0519;
+  --color-rose-100: #881337;
+  --color-rose-200: #9f1239;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #ffe4e6;
+
+  --color-violet-50: #2e1065;
+  --color-violet-100: #4c1d95;
+  --color-violet-200: #5b21b6;
+  --color-violet-600: #a78bfa;
+  --color-violet-800: #ddd6fe;
+
+  --color-blue-50: #172554;
+  --color-blue-200: #1e40af;
+  --color-blue-300: #1d4ed8;
+  --color-blue-700: #93c5fd;
+  --color-blue-900: #dbeafe;
+  --color-blue-950: #eff6ff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.step-content {
+  animation: step-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-content {
+    animation: none;
+  }
+}
+
+/* Rolling-trend charts. Each month has a full-height hover band carrying the
+   value tooltip; this halo confirms which point the band belongs to. Plain CSS
+   rather than a Tailwind group-hover variant, which does not generate for
+   these SVG children. */
+.trend-halo {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.trend-band:hover ~ .trend-halo {
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-halo {
+    transition: none;
+  }
+}
+
+@keyframes not-found-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) scale(1.04);
+  }
+}
+
+@keyframes not-found-receipt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(1.5deg);
+  }
+}
+
+.not-found-orb {
+  animation: not-found-float 9s ease-in-out infinite;
+}
+
+.not-found-orb-late {
+  animation-delay: -4.5s;
+}
+
+.not-found-receipt {
+  animation: not-found-receipt-in 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-orb,
+  .not-found-receipt {
+    animation: none;
+  }
+}

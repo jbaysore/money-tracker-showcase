@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1784321333802,
+      "tag": "0000_tidy_medusa",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1784342810112,
+      "tag": "0001_excluded_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1784486600685,
+      "tag": "0002_category-manager",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1784488865836,
+      "tag": "0003_reimbursements",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1784669083834,
+      "tag": "0004_nasty_klaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1784672292206,
+      "tag": "0005_stormy_madame_masque",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1784677042704,
+      "tag": "0006_outgoing_ulik",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1784686562835,
+      "tag": "0007_reimbursement_updates",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1784690192852,
+      "tag": "0008_woozy_anita_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1785331700004,
+      "tag": "0009_graceful_thunderbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1785334002533,
+      "tag": "0010_marvelous_nick_fury",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1785335947885,
+      "tag": "0011_fearless_namora",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1785424725287,
+      "tag": "0012_cooing_miracleman",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1785426074536,
+      "tag": "0013_high_miss_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1788622632645,
+      "tag": "0014_dazzling_power_man",
+      "breakpoints": true
+    }
+  ]
+}
